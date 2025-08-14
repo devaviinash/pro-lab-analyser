@@ -1,6 +1,6 @@
 // --- FINAL UPGRADED SCRIPT.JS WITH MULTI-SELECT ---
 document.addEventListener("DOMContentLoaded", () => {
-   const API_URL = process.env.API_URL || "http://localhost:3001/api";
+   const API_URL = "https://pro-lab-analyser.onrender.com/api";
    const GRID_COLS = 12;
    const GRID_ROWS = 8;
 

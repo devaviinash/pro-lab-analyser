@@ -47,7 +47,19 @@ const storage = multer.diskStorage({
       cb(null, Date.now() + path.extname(file.originalname));
    },
 });
+
 const upload = multer({ storage: storage });
+
+const cors = require("cors");
+app.use(
+   cors({
+      origin: [
+         "https://pro-lab-analyser-2h3wurl92-avinash-s-projects-bddcece2.vercel.app",
+         "http://localhost:3000",
+      ],
+      credentials: true,
+   })
+);
 
 function authenticateToken(req, res, next) {
    const authHeader = req.headers["authorization"];
