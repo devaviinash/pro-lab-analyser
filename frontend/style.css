@@ -1,0 +1,63 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #005A9C; /* Professional blue */
+    --secondary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --background-color: #f4f7fc;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --border-color: #e0e7ff;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+/* --- Main Layout --- */
+.app-container { max-width: 1400px; margin: 0 auto; }
+.app-header { background-color: var(--card-background); padding: 15px 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.app-header h1 { margin: 0; color: var(--primary-color); font-size: 1.8em; }
+.step-card { background: var(--card-background); padding: 25px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.help-text { font-size: 0.9em; color: #667; margin-top: 5px; }
+
+/* --- Authentication & General Buttons --- */
+#auth-container button, .auth-form button, .analysis-controls button { border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 1em; font-weight: bold; color: white; transition: opacity 0.2s; }
+#auth-container button:hover, .auth-form button:hover, .analysis-controls button:hover { opacity: 0.9; }
+#auth-container button, .auth-form button { background-color: var(--secondary-color); }
+.button-success { background-color: var(--success-color); }
+.button-danger { background-color: var(--danger-color); }
+
+.auth-form { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 20px auto; }
+.auth-form input { padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 1em; }
+#auth-container span { margin-right: 15px; font-weight: bold; }
+
+/* --- Analysis Section --- */
+#analysis-section { border-left: 5px solid var(--primary-color); }
+.analysis-controls { margin: 20px 0; display: flex; gap: 15px; } /* NEW */
+.analysis-display { display: flex; gap: 25px; margin-top: 20px; }
+.image-container, .results-container { flex: 1; }
+#interactive-wrapper { position: relative; cursor: crosshair; }
+#original-image { max-width: 100%; border-radius: 4px; display: block; }
+#overlay-canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
+
+.results-summary table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.results-summary th, .results-summary td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
+.results-summary th { background-color: #f9fafc; }
+.deviation-low { color: var(--success-color); font-weight: bold; }
+.deviation-medium { color: var(--warning-color); font-weight: bold; }
+.deviation-high { color: var(--danger-color); font-weight: bold; }
+
+/* --- History Section --- */
+#history-list .history-item { display: flex; align-items: center; gap: 20px; padding: 15px; border-bottom: 1px solid var(--border-color); }
+#history-list img { width: 100px; height: auto; border-radius: 4px; }
+.history-item strong { font-weight: 600; }
+
+/* --- Utility Classes --- */
+.hidden { display: none !important; }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratory Sample Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main container for the entire app -->
+    <div class="app-container">
+        <!-- Header section shows login status and app title -->
+        <header class="app-header">
+            <h1>Laboratory Sample Analyzer</h1>
+            <div id="auth-container">
+                <!-- This part changes if the user is logged in or out -->
+            </div>
+        </header>
+
+        <!-- Main content area -->
+        <main id="main-content">
+            <!-- Login/Register forms will appear here -->
+            <div id="auth-forms"></div>
+
+            <!-- The core application, hidden until login -->
+            <div id="app-core" class="hidden">
+                <!-- Step 1: Image Upload -->
+                <div class="step-card">
+                    <h2>Step 1: Upload Sample Image</h2>
+                    <input type="file" id="image-loader" accept="image/*">
+                    <p class="help-text">Select an image of your microplate or lab sample.</p>
+                </div>
+
+                <!-- Step 2: Define Baseline & See Results -->
+                <div id="analysis-section" class="step-card hidden">
+                    <h2>Step 2: Define Baseline & Analyze</h2>
+                    <!-- UPGRADED HELP TEXT -->
+                    <p class="help-text">Click one or more 'control' wells on the image to select them. Then, press 'Analyze' to use their average color as the baseline.</p>
+                    
+                    <!-- NEW BUTTONS FOR INTERACTIVE ANALYSIS -->
+                    <div class="analysis-controls">
+                        <button id="run-analysis-btn" class="button-success">Analyze with Selected Wells</button>
+                        <button id="clear-selection-btn" class="button-danger">Clear Selection</button>
+                    </div>
+
+                    <div class="analysis-display">
+                        <!-- Left side: Original image with interactive overlay -->
+                        <div class="image-container">
+                            <h3>Original Image (Interactive)</h3>
+                            <div id="interactive-wrapper" style="position: relative;">
+                                <img id="original-image" src="#" alt="Original user upload">
+                                <!-- The canvas for drawing highlights and labels -->
+                                <canvas id="overlay-canvas"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Right side: Detailed results summary -->
+                        <div class="results-container">
+                            <h3>Analysis Results</h3>
+                            <div id="results-summary">
+                                <p>Select one or more baseline wells and click "Analyze".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: View History -->
+                <div id="history-section" class="step-card">
+                    <h2>Analysis History</h2>
+                    <div id="history-list">
+                        <p>Your saved analyses will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- The 'defer' keyword makes the script load after the page is ready -->
+    <script src="script.js" defer></script>
+</body>
+</html>
